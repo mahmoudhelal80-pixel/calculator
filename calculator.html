@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حساب المبلغ الصافي مع الفائدة والضريبة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: right;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #0078d7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005ea6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>حاسبة الصافي مع الفائدة والضريبة</h2>
+
+    <label for="netAmount">المبلغ الصافي المطلوب (درهم):</label>
+    <input type="number" id="netAmount" placeholder="مثال: 250">
+
+    <button onclick="calculate()">احسب</button>
+
+    <label>قيمة الفائدة 5%:</label>
+    <input type="text" id="interest" readonly>
+
+    <label>قيمة الضريبة 5% على الفائدة:</label>
+    <input type="text" id="tax" readonly>
+
+    <label>إجمالي المبلغ المطلوب خصمه:</label>
+    <input type="text" id="total" readonly>
+</div>
+
+<script>
+    function calculate() {
+        var net = parseFloat(document.getElementById('netAmount').value);
+
+        if (isNaN(net) || net <= 0) {
+            alert('من فضلك أدخل مبلغ صافي صحيح');
+            return;
+        }
+
+        // نسبة الفائدة + الضريبة على الفائدة
+        var rate = 0.0525; // 5% + 5% على الفائدة = 5.25%
+
+        // المبلغ الإجمالي قبل الخصم
+        var total = net / (1 - rate);
+
+        // الفائدة
+        var interest = total * 0.05;
+
+        // الضريبة على الفائدة
+        var tax = interest * 0.05;
+
+        document.getElementById('interest').value = interest.toFixed(2) + ' درهم';
+        document.getElementById('tax').value = tax.toFixed(2) + ' درهم';
+        document.getElementById('total').value = total.toFixed(2) + ' درهم';
+    }
+</script>
+
+</body>
+</html>
