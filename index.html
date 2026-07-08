@@ -56,7 +56,7 @@
 
     <button onclick="calculate()">احسب</button>
 
-    <label>قيمة الفائدة 5%:</label>
+    <label>قيمة الفائدة 10%:</label>
     <input type="text" id="interest" readonly>
 
     <label>قيمة الضريبة 5% على الفائدة:</label>
@@ -76,13 +76,13 @@
         }
 
         // نسبة الفائدة + الضريبة على الفائدة
-        var rate = 0.0525; // 5% + 5% على الفائدة = 5.25%
+        var rate = 0.0525; // 10% + 5% على الفائدة = 5.25%
 
         // المبلغ الإجمالي قبل الخصم
         var total = net / (1 - rate);
 
         // الفائدة
-        var interest = total * 0.05;
+        var interest = total * 0.10;
 
         // الضريبة على الفائدة
         var tax = interest * 0.05;
